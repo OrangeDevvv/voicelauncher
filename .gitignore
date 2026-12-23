@@ -1,0 +1,8 @@
+build/
+.gradle/
+local.properties
+keystore.properties
+*.jks
+*.apk
+app/src/main/assets/model-*/
+.idea/
