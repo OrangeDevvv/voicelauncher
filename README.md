@@ -1,5 +1,7 @@
 # VoiceLauncher
 
+(this was made for my little brother, but i wanted to share it online so more people can download it!)
+
 Do you have a kid and do you want to give him a basic tablet to do little stuff but they don't know how to use it? Well, VoiceLauncher is a good option for you, you can costumize what voice commands trigger apps and more!
 
 Android launcher for kids: one big microphone button that opens apps by voice.
