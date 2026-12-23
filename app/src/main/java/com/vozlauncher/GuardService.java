@@ -11,7 +11,7 @@ public class GuardService extends Service {
             if (new Store(c).normalMode()) return;
             Lock.lock();
             MacroService.stopAll();
-            showMic(c);
+            if (Intent.ACTION_SCREEN_OFF.equals(i.getAction()) && !MacroService.guarded) showMic(c);
         }
     };
 

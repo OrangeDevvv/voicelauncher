@@ -27,6 +27,7 @@ public class MainActivity extends Base {
     private ObjectAnimator pulse;
     private AlertDialog dialog;
     private boolean startWhenReady;
+    private int side;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -59,6 +60,11 @@ public class MainActivity extends Base {
     @Override protected void onResume() {
         super.onResume();
         showWallpaper();
+        if (side != store.micSide()) {
+            pulse.cancel();
+            root.removeView(home);
+            buildHome();
+        }
         if (store.normalMode() && !openNormalHome()) store.setNormalMode(false);
         if (store.normalMode()) return;
         Lock.lock();
@@ -117,7 +123,10 @@ public class MainActivity extends Base {
         col.addView(status, new LinearLayout.LayoutParams(-1, -2));
         col.setClipChildren(false);
         col.setPadding(0, 0, 0, Ui.dp(this, 56));
-        h.addView(col, new FrameLayout.LayoutParams(-1, -1));
+        side = store.micSide();
+        int width = side == 0 ? -1 : Math.max(size + Ui.dp(this, 48), (int) (m.widthPixels * 0.45));
+        h.addView(col, new FrameLayout.LayoutParams(width, -1,
+                side < 0 ? Gravity.LEFT : side > 0 ? Gravity.RIGHT : Gravity.CENTER_HORIZONTAL));
 
         ImageButton lock = new ImageButton(this);
         lock.setImageResource(R.drawable.ic_lock);

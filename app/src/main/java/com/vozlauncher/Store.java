@@ -7,6 +7,8 @@ import java.security.MessageDigest;
 import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
+import java.util.TreeSet;
 import java.util.UUID;
 import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
@@ -111,6 +113,30 @@ final class Store {
 
     boolean normalMode() { return p.getBoolean("normal", false); }
     void setNormalMode(boolean on) { p.edit().putBoolean("normal", on).commit(); }
+
+    int micSide() { return p.getInt("side", 0); }
+    void setMicSide(int side) { p.edit().putInt("side", side).commit(); }
+
+    Set<String> exceptions() { return new TreeSet<>(p.getStringSet("exceptions", Set.of())); }
+
+    void except(String pkg, boolean on) {
+        Set<String> s = exceptions();
+        if (on) s.add(pkg); else s.remove(pkg);
+        p.edit().putStringSet("exceptions", s).commit();
+    }
+
+    List<String> closed() {
+        String s = p.getString("closed", "");
+        return s.isEmpty() ? new ArrayList<>() : new ArrayList<>(List.of(s.split(",")));
+    }
+
+    void addClosed(String pkg) {
+        List<String> l = closed();
+        if (!l.isEmpty() && l.get(0).equals(pkg)) return;
+        l.remove(pkg);
+        l.add(0, pkg);
+        p.edit().putString("closed", String.join(",", l.subList(0, Math.min(l.size(), 6)))).apply();
+    }
 
     boolean hasPin() { return p.contains("pin"); }
 

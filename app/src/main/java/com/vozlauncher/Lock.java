@@ -13,6 +13,8 @@ final class Lock {
     private static final Set<String> SYSTEM = Set.of("android", "com.android.systemui", "com.android.phone",
             "com.android.permissioncontroller", "com.google.android.permissioncontroller",
             "com.android.intentresolver", "com.google.android.gms");
+    private static final Set<String> GUARDIANS = Set.of("com.google.android.gms", "com.google.android.gms.supervision",
+            "com.google.android.apps.kids.familylinkhelper", "com.google.android.apps.kids.familylink");
     private static final Set<String> allowed = new HashSet<>();
     private static boolean unlocked;
     private static long lockedAt;
@@ -34,8 +36,14 @@ final class Lock {
         return !unlocked && s.hasPin() && !s.normalMode();
     }
 
+    static boolean guardian(Context c, String pkg) {
+        return GUARDIANS.contains(pkg) || new Store(c).exceptions().contains(pkg)
+                && c.getPackageManager().getLaunchIntentForPackage(pkg) == null;
+    }
+
     static boolean permits(Context c, String pkg) {
-        if (pkg.equals(c.getPackageName()) || allowed.contains(pkg) || SYSTEM.contains(pkg)) return true;
+        if (pkg.equals(c.getPackageName()) || allowed.contains(pkg) || SYSTEM.contains(pkg)
+                || GUARDIANS.contains(pkg) || new Store(c).exceptions().contains(pkg)) return true;
         return c.getSystemService(AudioManager.class).getMode() != AudioManager.MODE_NORMAL
                 && pkg.equals(c.getSystemService(TelecomManager.class).getDefaultDialerPackage());
     }

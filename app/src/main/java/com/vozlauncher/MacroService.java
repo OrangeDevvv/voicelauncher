@@ -4,6 +4,7 @@ import android.accessibilityservice.AccessibilityService;
 import android.accessibilityservice.GestureDescription;
 import android.annotation.SuppressLint;
 import android.app.ActivityManager;
+import android.app.KeyguardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Path;
@@ -11,6 +12,7 @@ import android.graphics.PixelFormat;
 import android.graphics.Point;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.PowerManager;
 import android.os.SystemClock;
 import android.util.Log;
 import android.view.Gravity;
@@ -29,6 +31,7 @@ import java.util.List;
 public class MacroService extends AccessibilityService {
     private static final long APP_TIMEOUT = 12_000;
     static MacroService instance;
+    static boolean guarded;
 
     private final Handler h = new Handler(Looper.getMainLooper());
     private final Handler guard = new Handler(Looper.getMainLooper()), h2 = new Handler(Looper.getMainLooper());
@@ -38,7 +41,7 @@ public class MacroService extends AccessibilityService {
     private int run;
 
     @Override protected void onServiceConnected() { instance = this; wm = getSystemService(WindowManager.class); }
-    @Override public boolean onUnbind(Intent i) { abort(); instance = null; return super.onUnbind(i); }
+    @Override public boolean onUnbind(Intent i) { abort(); instance = null; guarded = false; return super.onUnbind(i); }
     @Override public void onDestroy() { if (instance == this) instance = null; super.onDestroy(); }
     @Override public void onAccessibilityEvent(AccessibilityEvent e) { check(false); }
 
@@ -49,7 +52,21 @@ public class MacroService extends AccessibilityService {
         guard.postDelayed(() -> check(true), ms);
     }
 
+    private void watch() {
+        if (!getSystemService(PowerManager.class).isInteractive()
+                || getSystemService(KeyguardManager.class).isKeyguardLocked()) return;
+        boolean found = false;
+        for (AccessibilityWindowInfo w : getWindows()) {
+            AccessibilityNodeInfo r = w.getRoot();
+            if (r != null && r.getPackageName() != null && Lock.guardian(this, r.getPackageName().toString())) found = true;
+        }
+        if (found != guarded) Log.i("VoiceLauncher", "guarded=" + found);
+        guarded = found;
+    }
+
     private void check(boolean sure) {
+        watch();
+        if (guarded) return;
         if (!Lock.active(this)) return;
         String bad = null;
         boolean front = false, unknown = false;
@@ -69,11 +86,13 @@ public class MacroService extends AccessibilityService {
 
     private void close(String pkg) {
         Log.i("VoiceLauncher", "closed=" + pkg);
+        if (!Lock.isLauncher(this, pkg)) new Store(this).addClosed(pkg);
         if (!Ui.isHome(this) || !performGlobalAction(GLOBAL_ACTION_HOME)) GuardService.showMic(this);
         recheck(700);
         if (!Lock.isLauncher(this, pkg)) h2.postDelayed(() ->
                 getSystemService(ActivityManager.class).killBackgroundProcesses(pkg), 600);
     }
+
     @Override public void onInterrupt() { }
 
     static void stopAll() { if (instance != null) instance.abort(); }

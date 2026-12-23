@@ -67,6 +67,25 @@ public class ConfigActivity extends Base {
         setup(getString(R.string.updates), getString(R.string.updates_sub), getPackageManager().canRequestPackageInstalls(),
                 () -> go(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, pkg())));
 
+        section(getString(R.string.mic_button));
+        LinearLayout sides = Ui.row(this);
+        int[] names = {R.string.left, R.string.center, R.string.right};
+        for (int i = 0; i < 3; i++) {
+            int side = i - 1;
+            LinearLayout.LayoutParams lp = Ui.lp(this, 0, -2, 0, 5);
+            lp.weight = 1;
+            sides.addView(Ui.button(this, getString(names[i]), store.micSide() == side ? Ui.GREEN : Ui.CARD, v -> {
+                store.setMicSide(side);
+                refresh();
+            }), lp);
+        }
+        list.addView(sides);
+
+        section(getString(R.string.exceptions));
+        list.addView(Ui.text(this, getString(R.string.exceptions_sub), 15, Ui.GREY));
+        for (String p : store.exceptions()) exception(p, true);
+        for (String p : store.closed()) if (!store.exceptions().contains(p)) exception(p, false);
+
         section(getString(R.string.wallpaper));
         boolean has = Wallpaper.file(this).exists();
         list.addView(Ui.button(this, has ? getString(R.string.wallpaper_change) : getString(R.string.wallpaper_pick), Ui.GREEN, v -> pickImage()),
@@ -107,6 +126,16 @@ public class ConfigActivity extends Base {
         r.addView(c, new LinearLayout.LayoutParams(0, -2, 1));
         list.addView(r, Ui.lp(this, -1, -2, 0, 5));
         return r;
+    }
+
+    private void exception(String pkg, boolean on) {
+        String label = pkg;
+        try { label = getPackageManager().getApplicationInfo(pkg, 0).loadLabel(getPackageManager()).toString(); }
+        catch (PackageManager.NameNotFoundException ignored) { }
+        card(label, pkg).addView(Ui.button(this, getString(on ? R.string.remove : R.string.allow), on ? Ui.RED : Ui.GREEN, v -> {
+            store.except(pkg, !on);
+            refresh();
+        }));
     }
 
     private void addCommand(Store.Command c) {

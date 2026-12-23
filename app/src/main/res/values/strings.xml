@@ -8,6 +8,7 @@
     <string name="active">VoiceLauncher is running</string>
     <string name="add_voice">Add by speaking</string>
     <string name="added">Added: \"%1$s\"</string>
+    <string name="allow">Allow</string>
     <string name="already">I heard \"%1$s\", already added.</string>
     <string name="android_settings">Android settings</string>
     <string name="any_app">Open any app</string>
@@ -24,6 +25,7 @@
     <string name="battery_sub">So Android does not close VoiceLauncher</string>
     <string name="cancel">Cancel</string>
     <string name="cannot_open">Cannot open %1$s</string>
+    <string name="center">Center</string>
     <string name="change_launcher">Use another launcher</string>
     <string name="change_pin">Change PIN</string>
     <string name="check_updates">Check for updates (%1$s)</string>
@@ -42,6 +44,8 @@
     <string name="edit">Edit</string>
     <string name="edit_command">Edit command</string>
     <string name="enter_pin">Enter the PIN</string>
+    <string name="exceptions">Exceptions</string>
+    <string name="exceptions_sub">Family Link is always allowed. Recently closed apps appear here so you can allow them.</string>
     <string name="finish">Finish</string>
     <string name="hint">Tap and say what you want</string>
     <string name="home">Default launcher</string>
@@ -50,12 +54,14 @@
     <string name="is_folder">Folder: %1$s</string>
     <string name="is_macro">Macro: %1$s</string>
     <string name="language">Language</string>
+    <string name="left">Left</string>
     <string name="listening">Listening…</string>
     <string name="listening_tap">Listening… (tap to finish)</string>
     <string name="macro_missing_app">An app in this macro is not installed</string>
     <string name="macro_stopped">Macro stopped</string>
     <string name="macro_tip">Tap \"Record taps\", choose the app and use it normally. Taps, long presses, swipes and pauses are recorded. Play it with the tablet in the same orientation.</string>
     <string name="macros_off">Macros are off:\ntap the lock</string>
+    <string name="mic_button">Microphone button</string>
     <string name="mic_error">The microphone is not working\n(%1$s)</string>
     <string name="mic_needed">Microphone permission is needed.\nTurn it on from the lock.</string>
     <string name="mic_perm">Microphone permission</string>
@@ -97,7 +103,9 @@
     <string name="record_taps">Record taps</string>
     <string name="recorded">Recorded: %1$d</string>
     <string name="recording">Recording: use the app</string>
+    <string name="remove">Remove</string>
     <string name="repeat_pin">Repeat the PIN</string>
+    <string name="right">Right</string>
     <string name="save">Save</string>
     <string name="say">Say: %1$s</string>
     <string name="search">Search apps…</string>

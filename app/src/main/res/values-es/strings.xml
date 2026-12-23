@@ -8,6 +8,7 @@
     <string name="active">VoiceLauncher activo</string>
     <string name="add_voice">Añadir hablando</string>
     <string name="added">Añadido: «%1$s»</string>
+    <string name="allow">Permitir</string>
     <string name="already">He oído «%1$s», que ya estaba.</string>
     <string name="android_settings">Ajustes de Android</string>
     <string name="any_app">Abrir cualquier app</string>
@@ -24,6 +25,7 @@
     <string name="battery_sub">Para que Android no cierre VoiceLauncher</string>
     <string name="cancel">Cancelar</string>
     <string name="cannot_open">No se puede abrir %1$s</string>
+    <string name="center">Centro</string>
     <string name="change_launcher">Usar otro launcher</string>
     <string name="change_pin">Cambiar el PIN</string>
     <string name="check_updates">Buscar actualizaciones (%1$s)</string>
@@ -42,6 +44,8 @@
     <string name="edit">Editar</string>
     <string name="edit_command">Editar comando</string>
     <string name="enter_pin">Introduce el PIN</string>
+    <string name="exceptions">Excepciones</string>
+    <string name="exceptions_sub">Family Link siempre está permitido. Aquí salen las apps cerradas hace poco, por si quieres permitirlas.</string>
     <string name="finish">Terminar</string>
     <string name="hint">Toca y di qué quieres</string>
     <string name="home">Lanzador predeterminado</string>
@@ -50,12 +54,14 @@
     <string name="is_folder">Carpeta: %1$s</string>
     <string name="is_macro">Macro: %1$s</string>
     <string name="language">Idioma</string>
+    <string name="left">Izquierda</string>
     <string name="listening">Te escucho…</string>
     <string name="listening_tap">Escuchando… (toca para terminar)</string>
     <string name="macro_missing_app">Una app de la macro no está instalada</string>
     <string name="macro_stopped">Macro parada</string>
     <string name="macro_tip">Pulsa «Grabar toques», elige la app y úsala con normalidad. Se graban toques, pulsaciones largas, deslizamientos y pausas. Reprodúcela con la tablet en la misma posición.</string>
     <string name="macros_off">Falta activar las macros:\ntoca el candado</string>
+    <string name="mic_button">Botón del micrófono</string>
     <string name="mic_error">El micrófono no funciona ahora\n(%1$s)</string>
     <string name="mic_needed">Hace falta el permiso del micrófono.\nActívalo desde el candado.</string>
     <string name="mic_perm">Permiso del micrófono</string>
@@ -97,7 +103,9 @@
     <string name="record_taps">Grabar toques</string>
     <string name="recorded">Grabados: %1$d</string>
     <string name="recording">Grabando: toca la app</string>
+    <string name="remove">Quitar</string>
     <string name="repeat_pin">Repite el PIN</string>
+    <string name="right">Derecha</string>
     <string name="save">Guardar</string>
     <string name="say">Se dice: %1$s</string>
     <string name="search">Buscar app…</string>
