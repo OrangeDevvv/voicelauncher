@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.content.pm.ResolveInfo;
 import android.media.AudioManager;
 import android.os.SystemClock;
+import android.provider.Settings;
 import android.telecom.TelecomManager;
 import java.util.HashSet;
 import java.util.Set;
@@ -46,6 +47,11 @@ final class Lock {
                 || GUARDIANS.contains(pkg) || new Store(c).exceptions().contains(pkg)) return true;
         return c.getSystemService(AudioManager.class).getMode() != AudioManager.MODE_NORMAL
                 && pkg.equals(c.getSystemService(TelecomManager.class).getDefaultDialerPackage());
+    }
+
+    static boolean hasAccessibility(Context c, String pkg) {
+        String on = Settings.Secure.getString(c.getContentResolver(), Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
+        return on != null && (":" + on).contains(":" + pkg + "/");
     }
 
     static boolean isLauncher(Context c, String pkg) {

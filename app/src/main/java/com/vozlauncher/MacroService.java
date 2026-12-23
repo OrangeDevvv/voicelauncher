@@ -89,8 +89,11 @@ public class MacroService extends AccessibilityService {
         if (!Lock.isLauncher(this, pkg)) new Store(this).addClosed(pkg);
         if (!Ui.isHome(this) || !performGlobalAction(GLOBAL_ACTION_HOME)) GuardService.showMic(this);
         recheck(700);
-        if (!Lock.isLauncher(this, pkg)) h2.postDelayed(() ->
-                getSystemService(ActivityManager.class).killBackgroundProcesses(pkg), 600);
+        if (Lock.isLauncher(this, pkg)) return;
+        h2.postDelayed(() -> {
+            if (Lock.hasAccessibility(this, pkg)) Log.i("VoiceLauncher", "kept=" + pkg);
+            else getSystemService(ActivityManager.class).killBackgroundProcesses(pkg);
+        }, 600);
     }
 
     @Override public void onInterrupt() { }
